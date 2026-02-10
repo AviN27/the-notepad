@@ -1,0 +1,82 @@
+.editorContainer {
+  flex: 1;
+  min-height: 0;
+  /* Critical for flex nested scrolling */
+  width: 100%;
+  overflow: hidden;
+  /* Let CodeMirror handle scroll */
+  font-family: var(--font-mono);
+  font-size: 14px;
+  background-color: var(--bg-primary);
+  /* Ensure CodeMirror child fills this */
+  display: flex;
+  flex-direction: row;
+  /* Changed to row for split view */
+  position: relative;
+}
+
+.editorPane {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Force ReactCodeMirror wrapper div (child of editorPane) to take full height */
+.editorPane>div {
+  height: 100% !important;
+  width: 100% !important;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Customize CodeMirror scrollbars */
+.editorContainer :global(.cm-scroller) {
+  overflow: auto !important;
+  /* Force scrollbars */
+  font-family: var(--font-mono) !important;
+  padding-bottom: 0px;
+}
+
+/* Ensure horizontal scrollbar is visible */
+.editorContainer :global(.cm-scroller)::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+.editorContainer :global(.cm-scroller)::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.editorContainer :global(.cm-scroller)::-webkit-scrollbar-thumb {
+  background-color: var(--bg-active);
+  border-radius: 6px;
+  border: 3px solid var(--bg-primary);
+  /* visual padding */
+}
+
+.editorContainer :global(.cm-scroller)::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+.editorContainer :global(.cm-editor) {
+  height: 100%;
+  width: 100%;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.previewPane {
+  flex: 1;
+  height: 100%;
+  border-left: 1px solid var(--bg-tertiary);
+  overflow: hidden;
+}
+
+.editorContainer :global(.cm-gutters) {
+  background-color: var(--bg-primary);
+  border-right: 1px solid var(--bg-tertiary);
+  color: var(--text-tertiary);
+}

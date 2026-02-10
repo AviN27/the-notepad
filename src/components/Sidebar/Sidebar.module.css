@@ -1,0 +1,252 @@
+.actionBtn {
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    border-radius: 4px;
+    padding: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+}
+
+.actionBtn:hover {
+    background-color: var(--hover-color);
+    color: var(--text-primary);
+}
+
+.sidebarContainer {
+    height: 100%;
+    background-color: var(--bg-secondary);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Smooth eased transition */
+    overflow: hidden;
+    z-index: 20;
+    width: 60px;
+    /* Default collapsed width */
+}
+
+.sidebarContainer.expanded {
+    width: 260px;
+}
+
+/* Header area with Collapse Toggle */
+.sidebarHeader {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 8px;
+    justify-content: flex-start;
+    /* Expand: Start, Collapse: Center logic via JS or padding */
+}
+
+.collapseBtn {
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.collapseBtn:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+/* Navigation Items */
+.navItem {
+    display: flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 14px;
+    /* Matches collapsed width centering roughly */
+    margin: 2px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: background-color 0.2s, color 0.2s;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+}
+
+.navItem:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.navItem.active {
+    background-color: var(--bg-selection);
+    color: var(--accent-primary);
+}
+
+.navIcon {
+    min-width: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.navLabel {
+    margin-left: 12px;
+    font-size: 13px;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+}
+
+.sidebarContainer.expanded .navLabel {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+}
+
+
+/* Floating Content Panel (Separate from the nav strip? Or integrated?) 
+   The user user request implies the bar ITSELF expands. 
+   So if I click Explorer, the tree should appear BELOW the item? 
+   Or does the whole sidebar become the panel?
+   
+   Re-reading: "Name + Icon to be visible in uncollapsed".
+   This suggests the Sidebar is a Navigation Drawer. 
+   Where does the File Tree go? 
+   Standard pattern: Sidebar is SPLIT. 
+   1. Activity Bar (Icons) 
+   2. Side Bar (Tree).
+   
+   But user asked for "The menubar... missing a collapse button... icons only...".
+   This sounds like they want the WHOLE sidebar to merge.
+   
+   Let's render the File Tree *inside* the sidebar when expanded, 
+   below the navigation items?
+*/
+
+.sidebarBody {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    opacity: 0;
+    transition: opacity 0.2s;
+    margin-top: 10px;
+}
+
+.sidebarContainer.expanded .sidebarBody {
+    opacity: 1;
+}
+
+/* Tooltip for collapsed mode */
+.navItem:hover::after {
+    content: attr(data-label);
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--bg-active);
+    color: var(--text-primary);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 100;
+    margin-left: 10px;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Only show tooltip if collapsed */
+/* Search Bar Transformation */
+.searchInput {
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    width: 100%;
+    outline: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    margin-bottom: 5px;
+    box-sizing: border-box;
+    /* Fixes overflow issues */
+    /* Spacing handled by container, but good to have safety */
+}
+
+.searchInput:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 1px var(--accent-primary);
+}
+
+.searchContainer input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+/* Language Select Dropdown */
+.languageSelect {
+    width: 100%;
+    padding: 8px 12px;
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-radius: 4px;
+    outline: none;
+    font-size: 13px;
+    cursor: pointer;
+    appearance: none;
+    /* Remove default arrow */
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239da5b4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px;
+    transition: border-color 0.2s;
+}
+
+.languageSelect:hover {
+    border-color: var(--text-secondary);
+}
+
+.languageSelect:focus {
+    border-color: var(--accent-primary);
+}
+
+.searchResultItem {
+    padding: 5px 10px;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.searchResultItem:hover,
+.searchResultItem.active {
+    background-color: var(--bg-hover);
+}
+
+.treeNode {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    user-select: none;
+}
+
+.treeNode:hover,
+.treeNode.active {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+}

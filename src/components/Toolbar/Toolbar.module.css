@@ -1,0 +1,71 @@
+.toolbarContainer {
+    display: flex;
+    align-items: center;
+    background-color: var(--bg-tertiary);
+    border-bottom: 1px solid var(--border-color);
+    padding: 2px 4px;
+    /* Dense padding */
+    height: 32px;
+    /* Fixed height for consistency */
+    gap: 8px;
+    /* Spacing between groups */
+    box-sizing: border-box;
+    /* Crucial for height calculations */
+    flex-shrink: 0;
+    /* Prevent shrinking in flex layout */
+}
+
+.toolGroup {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding-right: 8px;
+    border-right: 1px solid var(--border-color);
+}
+
+.toolGroup:last-child {
+    border-right: none;
+}
+
+.toolBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 4px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.1s ease;
+    border: 1px solid transparent;
+}
+
+.toolBtn:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+    border-color: var(--bg-active);
+}
+
+.toolBtn:active {
+    background-color: var(--bg-active);
+    transform: translateY(1px);
+}
+
+.toolBtn.active {
+    background-color: var(--bg-active);
+    color: var(--text-primary);
+    border-color: var(--primary-color);
+}
+
+.toolBtn.disabled {
+    opacity: 0.5;
+    cursor: default;
+    pointer-events: none;
+}
+
+.separator {
+    width: 1px;
+    height: 16px;
+    background-color: var(--border-color);
+    margin: 0 4px;
+}

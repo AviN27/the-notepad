@@ -1,0 +1,97 @@
+.logo.vite:hover {
+  filter: drop-shadow(0 0 2em #747bff);
+}
+
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafb);
+}
+
+:root {
+  /* One Dark Pro Palette */
+  --bg-primary: #282c34;
+  --bg-secondary: #21252b;
+  --bg-tertiary: #181a1f;
+  /* Borders/Separators */
+  --bg-hover: #2c313a;
+  --bg-active: #3e4451;
+  --bg-selection: #3e4451;
+
+  --text-primary: #d7dae0;
+  --text-secondary: #9da5b4;
+  --text-tertiary: #6b7280;
+
+  --accent-primary: #61afef;
+  /* Blue */
+  --accent-secondary: #98c379;
+  /* Green */
+  --accent-warn: #e5c07b;
+  /* Yellow */
+  --accent-error: #e06c75;
+  /* Red */
+
+  --border-color: #181a1f;
+
+  --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  --font-ui: 'Inter', system-ui, sans-serif;
+
+  font-family: var(--font-ui);
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+[data-theme='light'] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f3f4f6;
+  --bg-tertiary: #e5e7eb;
+  --bg-hover: #e5e7eb;
+  --bg-active: #d1d5db;
+  --bg-selection: #bfdbfe;
+
+  --text-primary: #111827;
+  /* Much darker */
+  --text-secondary: #374151;
+  /* Darker gray */
+  --text-tertiary: #6b7280;
+  /* Readable gray */
+
+  --border-color: #d1d5db;
+  /* Slightly darker border */
+  --accent-primary: #2563eb;
+  /* Slightly darker blue for contrast */
+
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* Prevent native window scroll */
+  display: block;
+  /* Reset default flex from template if any */
+}
+
+html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}

@@ -1,0 +1,108 @@
+.tabsContainer {
+    display: flex;
+    background-color: var(--bg-secondary);
+    height: 36px;
+    align-items: center;
+    overflow-x: auto;
+    user-select: none;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Scrollbar styling for tabs - hidden visually but scrollable */
+.tabsContainer::-webkit-scrollbar {
+    width: 0px;
+    height: 0px;
+    background: transparent;
+    /* Optional: just in case */
+}
+
+.tab {
+    padding: 0 12px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-right: 1px solid var(--border-color);
+    font-size: 13px;
+    position: relative;
+    min-width: 120px;
+    max-width: 200px;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+    background-color: var(--bg-secondary);
+}
+
+.tab:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.active {
+    background-color: var(--bg-primary);
+    color: var(--accent-primary);
+    border-top: 2px solid var(--accent-primary);
+    border-bottom: 1px solid var(--bg-primary);
+    /* Blend with editor */
+    margin-bottom: -1px;
+    /* Overlap border */
+    z-index: 10;
+}
+
+.closeBtn {
+    margin-left: 8px;
+    opacity: 0;
+    transition: opacity 0.2s, background-color 0.2s, color 0.2s;
+    border-radius: 4px;
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tab:hover .closeBtn {
+    opacity: 1;
+}
+
+.closeBtn:hover {
+    background-color: var(--bg-active);
+    color: var(--accent-error);
+}
+
+.unsaved {
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent-error);
+    border-radius: 50%;
+    margin-left: 5px;
+}
+
+.contextMenu {
+    position: fixed;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    z-index: 1000;
+    min-width: 160px;
+    padding: 4px 0;
+}
+
+.menuItem {
+    padding: 6px 16px;
+    font-size: 12px;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: background-color 0.1s;
+}
+
+.menuItem:hover {
+    background-color: var(--bg-hover);
+    color: var(--accent-primary);
+}
+
+.separator {
+    height: 1px;
+    background-color: var(--border-color);
+    margin: 4px 0;
+}

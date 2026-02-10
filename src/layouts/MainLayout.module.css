@@ -1,0 +1,34 @@
+.layoutContainer {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow: hidden;
+    /* Prevent body scroll */
+}
+
+.contentArea {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    /* Ensure split between sidebar and main is strict */
+    min-height: 0;
+    /* Flexbox scroll fix */
+}
+
+.mainContent {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    /* THIS IS CRITICAL: prevents mainContent from scrolling */
+    position: relative;
+    min-width: 0;
+    /* Flexbox resize fix */
+    min-height: 0;
+    /* Flexbox scroll fix needed for nested scrolling */
+}
+
+/* Status Bar styles moved to StatusBar component */
