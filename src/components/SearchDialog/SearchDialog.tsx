@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useStore } from '../../store/useStore';
+
 import { X } from 'lucide-react';
 import styles from './SearchDialog.module.css';
 
@@ -8,7 +8,9 @@ import styles from './SearchDialog.module.css';
 export const SEARCH_EVENT = 'editor-search';
 
 const SearchDialog: React.FC = () => {
-    const { isFindReplaceVisible, toggleFindReplace } = useStore();
+    // const { isFindReplaceVisible, toggleFindReplace } = useStore();
+    const isFindReplaceVisible = false;
+    const toggleFindReplace = (_val: boolean) => { };
     const [searchText, setSearchText] = useState('');
     const [replaceText, setReplaceText] = useState('');
     const [matchCase, setMatchCase] = useState(false);

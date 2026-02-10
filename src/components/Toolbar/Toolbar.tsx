@@ -75,8 +75,7 @@ const Toolbar: React.FC = () => {
     };
 
     const handleFormat = () => dispatchEditorEvent('format');
-    const handleSortAsc = () => dispatchEditorEvent('sort-lines-asc');
-    const handleSortDesc = () => dispatchEditorEvent('sort-lines-desc');
+
 
     const handleUndo = () => dispatchEditorEvent('undo');
     const handleRedo = () => dispatchEditorEvent('redo');
